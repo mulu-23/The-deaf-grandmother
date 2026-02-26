@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>бабка старая</title>
+    <style>
+        body {
+            background: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .frame {
+            border: 3px solid #3a3a3a;
+            background: #c0c0c0;
+            padding: 25px 20px;
+        }
+        .screen {
+            background: #1e1e1e;
+            color: #36ff36;
+            padding: 15px;
+            min-height: 200px;
+            border: 2px solid #7a7a7a;
+            font-size: 16px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-bottom: 20px;
+        }
+        .line {
+            color: #fff;
+            font-weight: bold;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+        }
+        input {
+            flex: 1;
+            background: #f0f0f0;
+            border: 2px solid #5a5a5a;
+            padding: 12px;
+            font-size: 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+        button {
+            background: #a0a0a0;
+            border: 2px solid #2a2a2a;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:active {
+            background: #7a7a7a;
+        }
+    </style>
+</head>
+<body>
+<div class="frame">
+    <div class="screen" id="chatWindow">
+        <div class="line">ЧЕГО СКАЗАТЬ-ТО ХОТЕЛ, МИЛОК?!</div>
+    </div>
+    <div class="controls">
+        <input type="text" id="userInput" placeholder="скажи чё" autofocus>
+        <button id="sendBtn">сказать</button>
+    </div>
+</div>
+
+<script>
+    let countPoka = 0;
+
+    function getRandomYear() {
+        let year = Math.floor(Math.random() * 21) + 1930;
+        return year;
+    }
+
+    function updateScreen(text) {
+        let w = document.getElementById('chatWindow');
+        w.innerHTML += '<div class="line">' + text + '</div>';
+        w.scrollTop = w.scrollHeight;
+    }
+
+    function handleTalk() {
+        let inputField = document.getElementById('userInput');
+        let text = inputField.value.trim();
+        if (text === '') return;
+
+        let upperText = text.toUpperCase();
+        inputField.value = '';
+
+        updateScreen('> ' + text);
+
+        if (upperText.endsWith('!')) {
+            if (upperText === 'ПОКА!') {
+                countPoka++;
+                if (countPoka >= 3) {
+                    updateScreen('ДО СВИДАНИЯ, МИЛЫЙ!');
+                    inputField.disabled = true;
+                    document.getElementById('sendBtn').disabled = true;
+                    return;
+                } else {
+                    let y = getRandomYear();
+                    updateScreen('НЕТ, НИ РАЗУ С ' + y + ' ГОДА!');
+                }
+            } else {
+                countPoka = 0;
+                let y = getRandomYear();
+                updateScreen('НЕТ, НИ РАЗУ С ' + y + ' ГОДА!');
+            }
+        } else {
+            countPoka = 0;
+            updateScreen('АСЬ?! ГОВОРИ ГРОМЧЕ, ВНУЧЕК!');
+        }
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', function() {
+        handleTalk();
+    });
+
+    document.getElementById('userInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            handleTalk();
+        }
+    });
+</script>
+</body>
+</html>
